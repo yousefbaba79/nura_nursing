@@ -16,3 +16,25 @@ migrations_dir = "migrations"
 CORS_ORIGIN = "https://nura-nursing-app.pages.dev"
 JWT_EXPIRES_IN = "8h"
 ENVIRONMENT = "production"
+
+# ---------------------------------------------------------------------------
+# Staging / test environment
+# Deploy with: npm run deploy:staging
+# Separate Worker + separate D1 database, so testing never touches real data.
+# `vars` and `d1_databases` are not inherited from the top level, so they are
+# repeated here.
+# ---------------------------------------------------------------------------
+[env.staging]
+name = "nura-nursing-api-staging"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "nura-nursing-db-staging"
+database_id = "62ad311e-48a8-4dd1-96a6-39ad9b2cc54b"
+migrations_dir = "migrations"
+
+[env.staging.vars]
+# Allows every Cloudflare Pages preview deployment (branch and per-commit URLs).
+CORS_ORIGIN = "https://nura-nursing-app.pages.dev,https://*.nura-nursing-app.pages.dev"
+JWT_EXPIRES_IN = "8h"
+ENVIRONMENT = "staging"

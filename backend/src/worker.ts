@@ -18,8 +18,20 @@ const app = new Hono<AppEnv>();
 
 app.use("*", secureHeaders());
 app.use("*", async (c, next) => {
+  // CORS_ORIGIN is a comma-separated list. An entry may contain a single
+  // leading "*." wildcard for the host (e.g. "https://*.example.pages.dev"),
+  // used by staging to accept every Cloudflare Pages preview URL.
+  const allowed = c.env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean);
+  const matches = (origin: string) =>
+    allowed.some((pattern) => {
+      if (!pattern.includes("*.")) return pattern === origin;
+      const [scheme, host] = pattern.split("*.");
+      if (!origin.startsWith(scheme)) return false;
+      const rest = origin.slice(scheme.length);
+      return rest.endsWith("." + host) && /^[a-z0-9-]+$/i.test(rest.slice(0, -host.length - 1));
+    });
   const corsMiddleware = cors({
-    origin: c.env.CORS_ORIGIN.split(","),
+    origin: (origin) => (origin && matches(origin) ? origin : null),
     credentials: true,
   });
   return corsMiddleware(c, next);

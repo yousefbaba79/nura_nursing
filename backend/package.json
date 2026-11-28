@@ -10,9 +10,11 @@
     "dev": "wrangler dev",
     "build": "prisma generate",
     "deploy": "prisma generate && wrangler deploy",
+    "deploy:staging": "prisma generate && wrangler deploy --env staging",
     "typecheck": "tsc --noEmit",
     "db:migrate:local": "wrangler d1 migrations apply nura-nursing-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply nura-nursing-db --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply nura-nursing-db --remote",
+    "db:migrate:staging": "wrangler d1 migrations apply nura-nursing-db-staging --remote --env staging"
   },
   "dependencies": {
     "@prisma/adapter-d1": "^5.20.0",

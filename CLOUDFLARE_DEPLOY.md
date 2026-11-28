@@ -112,6 +112,48 @@ npm run deploy
 Visit the Pages URL and go through the first-run `/setup` flow to create the one
 consultant account the app supports.
 
+## Staging (test) environment
+
+A separate copy of the app for testing changes before they reach production. It has
+its **own Worker and its own D1 database**, so nothing done there touches real data.
+
+| | Production | Staging |
+|---|---|---|
+| Frontend | `https://nura-nursing-app.pages.dev` (branch `main`) | Pages preview of any other branch: `https://<branch>.nura-nursing-app.pages.dev` |
+| Backend Worker | `nura-nursing-api` | `nura-nursing-api-staging` |
+| API URL | `https://nura-nursing-api.yousef-baba.workers.dev/api` | `https://nura-nursing-api-staging.yousef-baba.workers.dev/api` |
+| Database | `nura-nursing-db` | `nura-nursing-db-staging` |
+
+How it is wired:
+
+- `backend/wrangler.toml` has an `[env.staging]` block (Worker name, D1 database, vars).
+- The Pages project has `VITE_API_URL` set to the staging API for **Preview** builds, and
+  to the production API for **Production** builds. So every non-`main` branch build talks
+  to staging automatically.
+- Staging's `CORS_ORIGIN` includes `https://*.nura-nursing-app.pages.dev`, so every
+  preview URL is allowed. Production still only allows the exact production URL.
+- Staging has its own `JWT_SECRET`, so tokens from one environment don't work in the other.
+
+### Testing a change
+
+1. Push your branch (or open a PR). Cloudflare Pages builds a preview and posts the URL
+   on the PR. A stable URL per branch is `https://<branch-name>.nura-nursing-app.pages.dev`
+   (e.g. a long-lived `staging` branch → `https://staging.nura-nursing-app.pages.dev`).
+2. If the change touches the backend, deploy it to staging:
+   ```bash
+   cd backend
+   npm run db:migrate:staging   # only if you added a migration
+   npm run deploy:staging
+   ```
+3. Test on the preview URL. The first time, go through `/setup` to create a test
+   consultant account in the staging database. Use fake client data only.
+4. When it works, merge to `main`, then deploy the backend to production
+   (`npm run db:migrate:remote` if needed, then `npm run deploy`). Pages deploys the
+   frontend from `main` automatically.
+
+Note: there is one staging backend shared by all previews. If two branches change the
+backend at once, whichever was deployed last with `deploy:staging` is what staging runs.
+
 ## Local development
 
 ```bash
