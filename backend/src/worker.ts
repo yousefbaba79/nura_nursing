@@ -18,8 +18,14 @@ const app = new Hono<AppEnv>();
 
 app.use("*", secureHeaders());
 app.use("*", async (c, next) => {
+  // CORS_ORIGIN is a comma-separated list; entries may use "*" as a wildcard
+  // (e.g. "https://*.nura-nursing-app.pages.dev" for Pages preview deployments).
+  const patterns = c.env.CORS_ORIGIN.split(",")
+    .map((o) => o.trim())
+    .filter(Boolean)
+    .map((o) => new RegExp(`^${o.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[a-z0-9-]+")}$`, "i"));
   const corsMiddleware = cors({
-    origin: c.env.CORS_ORIGIN.split(","),
+    origin: (origin) => (patterns.some((re) => re.test(origin)) ? origin : null),
     credentials: true,
   });
   return corsMiddleware(c, next);
