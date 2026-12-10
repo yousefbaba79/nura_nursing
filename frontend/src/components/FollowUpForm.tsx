@@ -2,6 +2,8 @@ import { type FormEvent, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, apiErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
+import { whatsappUrl } from "../lib/whatsapp";
 import { FOLLOW_UP_TYPES, FOLLOW_UP_STATUSES } from "../api/enums";
 import { ConfirmDialog, ErrorBanner } from "./ui";
 import type { FollowUp, Baby, NoteTemplate } from "../api/types";
@@ -9,6 +11,7 @@ import type { FollowUp, Baby, NoteTemplate } from "../api/types";
 interface Props {
   clientId: string;
   babies?: Baby[];
+  clientPhone?: string | null;
   followUp?: FollowUp | null;
   onSaved: (followUp: FollowUp) => void;
   onCancel: () => void;
@@ -22,8 +25,9 @@ function toLocalInput(value?: string | null) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-export default function FollowUpForm({ clientId, babies, followUp, onSaved, onCancel, onDeleted }: Props) {
+export default function FollowUpForm({ clientId, babies, clientPhone, followUp, onSaved, onCancel, onDeleted }: Props) {
   const { t } = useTranslation();
+  const { consultant } = useAuth();
   const [scheduledAt, setScheduledAt] = useState(toLocalInput(followUp?.scheduledAt));
   const [type, setType] = useState(followUp?.type || "CLINIC_VISIT");
   const [reason, setReason] = useState(followUp?.reason || "");
@@ -44,6 +48,23 @@ export default function FollowUpForm({ clientId, babies, followUp, onSaved, onCa
     const template = noteTemplates?.find((nt) => nt.id === templateId);
     if (!template) return;
     setNotes((cur) => (cur.trim() ? `${cur}\n${template.text}` : template.text));
+  }
+
+  const phone = clientPhone ?? followUp?.client?.phone ?? null;
+  const showWhatsapp = !!consultant?.whatsappEnabled;
+
+  function handleSendWhatsapp() {
+    const url = phone ? whatsappUrl(phone, notes, consultant?.whatsappCountryCode) : null;
+    if (!url) {
+      setError(t("followUpForm.whatsappNoPhone"));
+      return;
+    }
+    if (!notes.trim()) {
+      setError(t("followUpForm.whatsappEmpty"));
+      return;
+    }
+    setError("");
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   async function handleDelete() {
@@ -156,6 +177,22 @@ export default function FollowUpForm({ clientId, babies, followUp, onSaved, onCa
           )}
         </div>
         <textarea id="fu-notes" className="input" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        {showWhatsapp && (
+          <div className="mt-2 flex justify-end">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50"
+              onClick={handleSendWhatsapp}
+              disabled={!notes.trim()}
+              title={phone || undefined}
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z" />
+              </svg>
+              {t("followUpForm.sendWhatsapp")}
+            </button>
+          </div>
+        )}
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-gray-200 pt-3">
         {followUp ? (

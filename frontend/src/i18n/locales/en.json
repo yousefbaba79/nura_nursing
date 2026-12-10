@@ -229,7 +229,10 @@
     "couldNotDelete": "Could not delete follow-up.",
     "scheduleFollowUp": "Schedule follow-up",
     "deleteConfirmTitle": "Delete this follow-up?",
-    "deleteConfirmDescription": "This cannot be undone."
+    "deleteConfirmDescription": "This cannot be undone.",
+    "sendWhatsapp": "Send via WhatsApp",
+    "whatsappNoPhone": "This client has no phone number.",
+    "whatsappEmpty": "Write a message in the notes first."
   },
   "followUps": {
     "title": "Follow-ups",
@@ -304,7 +307,13 @@
     "deactivateAccount": "Deactivate account",
     "deactivateConfirmTitle": "Deactivate your account?",
     "deactivateConfirmDescription": "You will be signed out immediately and will not be able to sign in again until an administrator reactivates your account.",
-    "deactivateConfirmLabel": "Deactivate"
+    "deactivateConfirmLabel": "Deactivate",
+    "whatsapp": "WhatsApp",
+    "whatsappEnable": "Enable \"Send via WhatsApp\" button",
+    "whatsappEnableHelp": "Shows a button under the follow-up notes that opens WhatsApp with the notes text, addressed to the client's phone.",
+    "whatsappCountryCode": "Default country code (for numbers starting with 0)",
+    "whatsappSave": "Save WhatsApp settings",
+    "whatsappSaved": "WhatsApp settings saved."
   },
   "auditLog": {
     "backToSettings": "← Back to settings",

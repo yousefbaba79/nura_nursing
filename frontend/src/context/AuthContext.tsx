@@ -17,6 +17,8 @@ export interface Consultant {
   dateFormat: string;
   defaultVisitDurationMinutes: number;
   sessionTimeoutMinutes: number;
+  whatsappEnabled?: boolean;
+  whatsappCountryCode?: string;
 }
 
 interface AuthContextValue {

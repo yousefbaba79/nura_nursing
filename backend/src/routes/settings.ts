@@ -19,6 +19,8 @@ const profileInput = z.object({
   dateFormat: z.string().optional(),
   defaultVisitDurationMinutes: z.number().optional(),
   sessionTimeoutMinutes: z.number().optional(),
+  whatsappEnabled: z.boolean().optional(),
+  whatsappCountryCode: z.string().regex(/^\d{1,4}$/).optional(),
 });
 
 function sanitize(c: any) {
@@ -53,6 +55,8 @@ app.put("/profile", async (c) => {
       ...(d.dateFormat !== undefined ? { dateFormat: d.dateFormat } : {}),
       ...(d.defaultVisitDurationMinutes !== undefined ? { defaultVisitDurationMinutes: d.defaultVisitDurationMinutes } : {}),
       ...(d.sessionTimeoutMinutes !== undefined ? { sessionTimeoutMinutes: d.sessionTimeoutMinutes } : {}),
+      ...(d.whatsappEnabled !== undefined ? { whatsappEnabled: d.whatsappEnabled } : {}),
+      ...(d.whatsappCountryCode !== undefined ? { whatsappCountryCode: d.whatsappCountryCode } : {}),
     },
   });
   await recordAudit(prisma, { consultantId, action: "PROFILE_UPDATED", entityType: "Consultant", entityId: consultantId });

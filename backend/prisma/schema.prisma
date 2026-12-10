@@ -32,6 +32,8 @@ model Consultant {
   dateFormat        String   @default("MM/DD/YYYY")
   defaultVisitDurationMinutes Int @default(60)
   sessionTimeoutMinutes        Int @default(30)
+  whatsappEnabled   Boolean  @default(false)
+  whatsappCountryCode String @default("972")
   failedLoginAttempts Int    @default(0)
   lockedUntil       DateTime?
   isActive          Boolean  @default(true)

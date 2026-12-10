@@ -204,6 +204,7 @@ export default function ClientDetail() {
         <FollowUpForm
           clientId={client.id}
           babies={client.babies}
+          clientPhone={client.phone}
           followUp={followUpModal.item}
           onCancel={() => setFollowUpModal({ open: false })}
           onDeleted={() => {

@@ -229,7 +229,10 @@
     "couldNotDelete": "לא ניתן היה למחוק את המעקב.",
     "scheduleFollowUp": "קביעת מעקב",
     "deleteConfirmTitle": "למחוק את המעקב הזה?",
-    "deleteConfirmDescription": "לא ניתן לבטל פעולה זו."
+    "deleteConfirmDescription": "לא ניתן לבטל פעולה זו.",
+    "sendWhatsapp": "שליחה בוואטסאפ",
+    "whatsappNoPhone": "ללקוחה זו אין מספר טלפון.",
+    "whatsappEmpty": "יש לכתוב הודעה בהערות תחילה."
   },
   "followUps": {
     "title": "מעקבים",
@@ -304,7 +307,13 @@
     "deactivateAccount": "השבתת חשבון",
     "deactivateConfirmTitle": "להשבית את החשבון שלך?",
     "deactivateConfirmDescription": "תנותקי מיד ולא תוכלי להתחבר שוב עד שמנהל מערכת יפעיל מחדש את חשבונך.",
-    "deactivateConfirmLabel": "השבתה"
+    "deactivateConfirmLabel": "השבתה",
+    "whatsapp": "וואטסאפ",
+    "whatsappEnable": "הפעלת כפתור \"שליחה בוואטסאפ\"",
+    "whatsappEnableHelp": "מציג כפתור מתחת להערות המעקב שפותח את וואטסאפ עם טקסט ההערות, לטלפון של הלקוחה.",
+    "whatsappCountryCode": "קידומת מדינה ברירת מחדל (למספרים שמתחילים ב-0)",
+    "whatsappSave": "שמירת הגדרות וואטסאפ",
+    "whatsappSaved": "הגדרות וואטסאפ נשמרו."
   },
   "auditLog": {
     "backToSettings": "→ חזרה להגדרות",

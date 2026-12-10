@@ -21,6 +21,11 @@ export default function Settings() {
   const [dateFormat, setDateFormat] = useState("MM/DD/YYYY");
   const [defaultVisitDurationMinutes, setDefaultVisitDurationMinutes] = useState(60);
   const [sessionTimeoutMinutes, setSessionTimeoutMinutes] = useState(30);
+  const [whatsappEnabled, setWhatsappEnabled] = useState(false);
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState("972");
+  const [whatsappSaving, setWhatsappSaving] = useState(false);
+  const [whatsappMessage, setWhatsappMessage] = useState("");
+  const [whatsappError, setWhatsappError] = useState("");
 
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileMessage, setProfileMessage] = useState("");
@@ -46,6 +51,8 @@ export default function Settings() {
     setDateFormat(consultant.dateFormat || "MM/DD/YYYY");
     setDefaultVisitDurationMinutes(consultant.defaultVisitDurationMinutes || 60);
     setSessionTimeoutMinutes(consultant.sessionTimeoutMinutes || 30);
+    setWhatsappEnabled(!!consultant.whatsappEnabled);
+    setWhatsappCountryCode(consultant.whatsappCountryCode || "972");
   }, [consultant]);
 
   async function handleProfileSubmit(e: FormEvent) {
@@ -75,6 +82,25 @@ export default function Settings() {
       setProfileError(apiErrorMessage(err, t("settings.couldNotUpdateProfile")));
     } finally {
       setProfileSaving(false);
+    }
+  }
+
+  async function handleWhatsappSubmit(e: FormEvent) {
+    e.preventDefault();
+    setWhatsappSaving(true);
+    setWhatsappMessage("");
+    setWhatsappError("");
+    try {
+      await api.put("/settings/profile", {
+        whatsappEnabled,
+        whatsappCountryCode: whatsappCountryCode.replace(/\D/g, "") || "972",
+      });
+      await refresh();
+      setWhatsappMessage(t("settings.whatsappSaved"));
+    } catch (err) {
+      setWhatsappError(apiErrorMessage(err, t("settings.couldNotUpdateProfile")));
+    } finally {
+      setWhatsappSaving(false);
     }
   }
 
@@ -178,6 +204,35 @@ export default function Settings() {
           </div>
           <button type="submit" className="btn-primary" disabled={profileSaving}>
             {profileSaving ? t("common.saving") : t("settings.saveProfile")}
+          </button>
+        </form>
+      </div>
+
+      <div className="card space-y-4">
+        <h2 className="text-sm font-semibold text-gray-900">{t("settings.whatsapp")}</h2>
+        <form onSubmit={handleWhatsappSubmit} className="space-y-4">
+          {whatsappMessage && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-800">{whatsappMessage}</p>}
+          <ErrorBanner message={whatsappError} />
+          <label className="flex items-start gap-2 text-sm text-gray-700">
+            <input type="checkbox" className="mt-0.5" checked={whatsappEnabled} onChange={(e) => setWhatsappEnabled(e.target.checked)} />
+            <span>
+              <span className="font-medium">{t("settings.whatsappEnable")}</span>
+              <span className="block text-gray-500">{t("settings.whatsappEnableHelp")}</span>
+            </span>
+          </label>
+          <div className="max-w-xs">
+            <label className="label" htmlFor="s-wa-country">{t("settings.whatsappCountryCode")}</label>
+            <input
+              id="s-wa-country"
+              className="input"
+              dir="ltr"
+              inputMode="numeric"
+              value={whatsappCountryCode}
+              onChange={(e) => setWhatsappCountryCode(e.target.value.replace(/\D/g, "").slice(0, 4))}
+            />
+          </div>
+          <button type="submit" className="btn-primary" disabled={whatsappSaving}>
+            {whatsappSaving ? t("common.saving") : t("settings.whatsappSave")}
           </button>
         </form>
       </div>

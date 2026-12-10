@@ -229,7 +229,10 @@
     "couldNotDelete": "تعذّر حذف المتابعة.",
     "scheduleFollowUp": "جدولة متابعة",
     "deleteConfirmTitle": "حذف هذه المتابعة؟",
-    "deleteConfirmDescription": "لا يمكن التراجع عن هذا الإجراء."
+    "deleteConfirmDescription": "لا يمكن التراجع عن هذا الإجراء.",
+    "sendWhatsapp": "إرسال عبر واتساب",
+    "whatsappNoPhone": "لا يوجد رقم هاتف لهذه العميلة.",
+    "whatsappEmpty": "اكتبي رسالة في الملاحظات أولاً."
   },
   "followUps": {
     "title": "المتابعات",
@@ -304,7 +307,13 @@
     "deactivateAccount": "إيقاف تفعيل الحساب",
     "deactivateConfirmTitle": "هل تريدين إيقاف تفعيل حسابك؟",
     "deactivateConfirmDescription": "سيتم تسجيل خروجك فورًا ولن تتمكني من تسجيل الدخول مرة أخرى حتى يُعيد أحد المسؤولين تفعيل حسابك.",
-    "deactivateConfirmLabel": "إيقاف التفعيل"
+    "deactivateConfirmLabel": "إيقاف التفعيل",
+    "whatsapp": "واتساب",
+    "whatsappEnable": "تفعيل زر \"إرسال عبر واتساب\"",
+    "whatsappEnableHelp": "يعرض زرًا أسفل ملاحظات المتابعة يفتح واتساب مع نص الملاحظات، موجّهًا إلى هاتف العميلة.",
+    "whatsappCountryCode": "رمز الدولة الافتراضي (للأرقام التي تبدأ بـ 0)",
+    "whatsappSave": "حفظ إعدادات واتساب",
+    "whatsappSaved": "تم حفظ إعدادات واتساب."
   },
   "auditLog": {
     "backToSettings": "→ العودة إلى الإعدادات",
