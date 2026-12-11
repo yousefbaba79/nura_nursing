@@ -42,6 +42,16 @@ npm run db:migrate:remote
 
 This runs the SQL in `backend/migrations/0001_init.sql` against the real D1 database.
 
+### 2b. Create the backups bucket
+
+Enable R2 in the Cloudflare dashboard, then:
+
+```bash
+npx wrangler r2 bucket create nura-nursing-backups
+```
+
+The Worker writes a daily database dump there. See [BACKUPS.md](BACKUPS.md).
+
 ### 3. Set the JWT secret
 
 This must never go in `wrangler.toml` (it's committed to git). Set it as an encrypted
