@@ -5,7 +5,7 @@ import { api, apiErrorMessage } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { whatsappUrl } from "../lib/whatsapp";
 import { FOLLOW_UP_TYPES, FOLLOW_UP_STATUSES } from "../api/enums";
-import { ConfirmDialog, ErrorBanner } from "./ui";
+import { ConfirmDialog, ErrorBanner, AutoTextarea } from "./ui";
 import type { FollowUp, Baby, NoteTemplate } from "../api/types";
 
 interface Props {
@@ -176,7 +176,7 @@ export default function FollowUpForm({ clientId, babies, clientPhone, followUp, 
             </select>
           )}
         </div>
-        <textarea id="fu-notes" className="input" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <AutoTextarea id="fu-notes" className="input" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
         {showWhatsapp && (
           <div className="mt-2 flex justify-end">
             <button
